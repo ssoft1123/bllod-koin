@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLL0D KOIN</title>
+<style>
+:root{--bg:#070b16;--panel:#101a2d;--blue:#168bff;--cyan:#51c6ff;--muted:#91a5c3;--line:#243653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#10284b 0,#070b16 48%);color:#eef6ff;font:15px Arial,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:18px 15px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{font-weight:900;letter-spacing:2px;color:#55baff;font-size:21px}.tag{font-size:11px;color:#9eb4d4;border:1px solid #2a4264;padding:6px 9px;border-radius:20px}
+.card{background:linear-gradient(145deg,#13213a,#0d1628);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 30px #0005}
+.balance{text-align:center}.balance small,.muted{color:var(--muted)}.amount{font-size:34px;font-weight:800;color:#58baff;margin:8px 0}.coin{width:178px;height:178px;margin:20px auto;border-radius:50%;border:7px solid #4bb7ff;background:radial-gradient(circle at 35% 25%,#8cddff,#147de2 48%,#07346e);box-shadow:0 0 35px #168bff80,inset 0 0 20px #fff5;display:grid;place-items:center;font-size:76px;font-weight:900;cursor:pointer;user-select:none}.coin:active{transform:scale(.96)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b1425;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:19px;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}button,select,input{font:inherit}button{border:0;border-radius:11px;padding:12px 13px;background:linear-gradient(90deg,#0877e5,#16a4ff);color:white;font-weight:700;cursor:pointer}button.secondary{background:#1b2b45;border:1px solid #314968}button:disabled{opacity:.45;cursor:not-allowed}.tab{width:100%}.hidden{display:none}.field{width:100%;padding:12px;background:#091324;border:1px solid #314968;border-radius:10px;color:white;margin:6px 0 12px}.row{display:flex;gap:9px}.row>*{flex:1}.section-title{font-size:19px;font-weight:800;margin:3px 0 12px}.notice{font-size:12px;line-height:1.5;color:#a8bdd9;background:#0a1424;border:1px solid #263d5d;padding:11px;border-radius:10px}.history{border-top:1px solid #263d5d;padding:10px 0;display:flex;justify-content:space-between;gap:8px;font-size:13px}.good{color:#65dca1}.pending{color:#ffd27a}.bad{color:#ff8c8c}.pill{display:inline-block;border:1px solid #355477;border-radius:20px;padding:4px 8px;color:#a9c5e8;font-size:11px}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">BLL0D KOIN</div><span class="tag">NEON BLUE • DEMO</span></header>
+<section id="game">
+ <div class="card balance"><small>ТВОЙ БАЛАНС</small><div class="amount" id="coins">0 BLL0D</div><div class="muted">Нажимай на монету и собирай коины</div><div class="coin" id="tap">B</div>
+ <div class="stats"><div class="stat"><span class="muted">Энергия</span><b id="energy">1000 / 1000</b></div><div class="stat"><span class="muted">Сила тапа</span><b id="power">+1</b></div></div></div>
+ <div class="card"><div class="section-title">Улучшения</div><div class="row"><div><div>Сила тапа</div><small class="muted">Цена: <span id="upgradeCost">100</span></small></div><button id="upgrade">Улучшить</button></div></div>
+</section>
+<section id="wallet" class="hidden">
+ <div class="card balance"><small>КОШЕЛЁК BLL0D</small><div class="amount" id="cashBalance">€0.00</div><div class="muted">Демо-баланс • EUR</div></div>
+ <div class="card"><div class="section-title">Пополнение</div>
+  <label class="muted">Сумма пополнения (EUR)</label><input class="field" id="depositAmount" type="number" min="1" step=".01" placeholder="Например, 10.00">
+  <label class="muted">Способ оплаты</label><select class="field" id="depositMethod"><option>Банковская карта</option><option>Криптовалюта USDT</option></select>
+  <button class="tab" id="depositBtn">Создать заявку на пополнение</button>
+ </div>
+ <div class="card"><div class="section-title">Вывод средств</div>
+  <label class="muted">Сумма вывода (EUR)</label><input class="field" id="withdrawAmount" type="number" min="5" step=".01" placeholder="Минимум €5">
+  <label class="muted">Куда вывести</label><select class="field" id="withdrawMethod"><option>Банковский перевод</option><option>USDT (сеть TRC20)</option></select>
+  <label class="muted">Реквизиты / адрес кошелька</label><input class="field" id="destination" placeholder="Введите реквизиты (демо)">
+  <button class="tab" id="withdrawBtn">Отправить заявку на вывод</button>
+  <p class="muted" style="font-size:12px">Минимальная сумма заявки: €5.00</p>
+ </div>
+ <div class="card"><div class="section-title">История операций</div><div id="history" class="muted">Операций пока нет</div></div>
+ <div class="notice">Важно: это демонстрационный кошелёк. Заявки сохраняются только в этом браузере и не отправляют реальные платежи. Для настоящего пополнения и вывода нужны подключённый платёжный провайдер, серверная проверка и защищённое хранение реквизитов. Не вводи здесь настоящие данные карты или кошелька.</div>
+</section>
+<nav><button class="secondary" id="gameTab">Игра</button><button class="secondary" id="walletTab">Кошелёк</button><button class="secondary" id="bonusTab">Бонус</button></nav>
+<section id="bonus" class="hidden"><div class="card"><div class="section-title">Ежедневный бонус</div><p class="muted">Забери 250 игровых коинов один раз в день.</p><button id="bonusBtn">Получить 250 BLL0D</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let s=JSON.parse(localStorage.getItem('bllod_v3')||'null')||{coins:0,energy:1000,power:1,cash:0,history:[],lastBonus:''};
+function save(){localStorage.setItem('bllod_v3',JSON.stringify(s));render()}
+function money(n){return '€'+Number(n).toFixed(2)}
+function render(){$('coins').textContent=Math.floor(s.coins)+' BLL0D';$('energy').textContent=s.energy+' / 1000';$('power').textContent='+'+s.power;$('upgradeCost').textContent=100*s.power;$('cashBalance').textContent=money(s.cash);$('history').innerHTML=s.history.length?s.history.slice().reverse().map(x=>`<div class="history"><span>${x.title}<br><small class="muted">${x.date}</small></span><b class="${x.status==='Ожидает'?'pending':'good'}">${x.amount}</b><span class="pill">${x.status}</span></div>`).join(''):'Операций пока нет'}
+function show(which){['game','wallet','bonus'].forEach(x=>$(x).classList.toggle('hidden',x!==which))}
+$('gameTab').onclick=()=>show('game');$('walletTab').onclick=()=>show('wallet');$('bonusTab').onclick=()=>show('bonus');
+$('tap').onclick=()=>{if(s.energy<=0)return;s.coins+=s.power;s.energy--;save()};
+$('upgrade').onclick=()=>{let c=100*s.power;if(s.coins>=c){s.coins-=c;s.power++;save()}else alert('Недостаточно игровых коинов')};
+$('bonusBtn').onclick=()=>{let d=new Date().toISOString().slice(0,10);if(s.lastBonus===d)return alert('Бонус уже получен сегодня');s.lastBonus=d;s.coins+=250;save();alert('Получено 250 BLL0D!')};
+function addHistory(title,amount,status){s.history.push({title,amount,status,date:new Date().toLocaleString('ru-RU')});save()}
+$('depositBtn').onclick=()=>{let n=Number($('depositAmount').value);if(!Number.isFinite(n)||n<1)return alert('Минимальное пополнение — €1');addHistory('Заявка на пополнение • '+$('depositMethod').value,money(n),'Ожидает');$('depositAmount').value='';alert('Демо-заявка создана. Реальный платёж не выполнен.')};
+$('withdrawBtn').onclick=()=>{let n=Number($('withdrawAmount').value),dest=$('destination').value.trim();if(!Number.isFinite(n)||n<5)return alert('Минимальный вывод — €5');if(n>s.cash)return alert('Недостаточно средств на демо-балансе');if(!dest)return alert('Укажи демонстрационные реквизиты');s.cash-=n;addHistory('Заявка на вывод • '+$('withdrawMethod').value,money(n),'Ожидает');$('withdrawAmount').value='';$('destination').value='';alert('Заявка сохранена локально. Перевод не отправлен.')};
+render();
+</script></body></html>
