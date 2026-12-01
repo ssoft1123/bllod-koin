@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#09090d">
+<title>BLL0D KOIN — Winter Edition</title>
+<style>
+:root{--bg:#090d0b;--panel:#151b17;--red:#a9343c;--gold:#e8c77a;--green:#286747;--muted:#a9b3aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1d3025 0,#111813 42%,#080c09 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px) rotate(360deg)}}
+.garland{position:fixed;top:0;left:0;right:0;height:35px;z-index:8;pointer-events:none;border-top:2px solid #6b4c32}
+.garland:before{content:"";position:absolute;left:0;right:0;top:0;height:25px;background:radial-gradient(ellipse at 5% 0%,transparent 0 18px,#7b573b 19px 20px,transparent 21px),radial-gradient(ellipse at 25% 0%,transparent 0 18px,#7b573b 19px 20px,transparent 21px),radial-gradient(ellipse at 50% 0%,transparent 0 18px,#7b573b 19px 20px,transparent 21px),radial-gradient(ellipse at 75% 0%,transparent 0 18px,#7b573b 19px 20px,transparent 21px),radial-gradient(ellipse at 95% 0%,transparent 0 18px,#7b573b 19px 20px,transparent 21px)}
+.bulbs{display:flex;justify-content:space-around;position:relative}.bulb{width:9px;height:13px;border-radius:50%;margin-top:7px;background:#e8c77a;box-shadow:0 0 10px 3px currentColor;animation:blink 1.4s infinite alternate}.bulb:nth-child(3n){background:#ffd45e;color:#ffd45e;animation-delay:.4s}.bulb:nth-child(3n+1){background:#7fae80;color:#7fae80;animation-delay:.8s}.bulb:nth-child(3n+2){color:#e8c77a}
+@keyframes blink{from{opacity:.45;filter:brightness(.7)}to{opacity:1;filter:brightness(1.5)}}
+.wrap{max-width:520px;margin:auto;padding:45px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brand{font-weight:900;letter-spacing:2px;color:#e8e4d8}.tag{font-size:11px;color:var(--gold);border:1px solid #75633e;padding:6px 9px;border-radius:20px}
+.hero{text-align:center;padding:12px 0 8px}.tree{font-size:78px;filter:drop-shadow(0 0 18px #25c982);animation:sway 3s ease-in-out infinite;display:inline-block}@keyframes sway{50%{transform:rotate(3deg) scale(1.03)}}
+h1{font-size:25px;margin:5px 0;color:#fff;text-shadow:0 0 16px #315d43}.subtitle{color:#c2c9c0;font-size:13px}
+.panel{background:linear-gradient(145deg,#1b241e,#111813);border:1px solid #39483c;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 8px 28px #0009}
+.balance-label{font-size:12px;color:var(--muted)}.balance{font-size:36px;font-weight:900;color:var(--gold);margin:5px 0}.coin{color:var(--gold)}
+.energy-head{display:flex;justify-content:space-between;font-size:12px;color:#ddd;margin-bottom:8px}.bar{height:10px;border-radius:10px;background:#2b382e;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#286747,#e8c77a);transition:width .2s}
+.taparea{text-align:center;padding:18px 0 8px}.tapcoin{width:190px;height:190px;border-radius:50%;border:4px solid #c8a95f;background:radial-gradient(circle at 35% 25%,#e8c77a,#315c42 58%,#17271d);box-shadow:0 0 22px #b9954a55,inset 0 0 22px #e8c77a44;color:#fff;font-size:28px;font-weight:900;cursor:pointer;touch-action:manipulation}.tapcoin:active{transform:scale(.94)}.hint{color:#aab5aa;font-size:12px;margin-top:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 10px;font-weight:700;color:white;background:linear-gradient(135deg,#28563d,#397650);cursor:pointer}.btn.alt{background:linear-gradient(135deg,#315d43,#497b55)}.btn.gold{background:linear-gradient(135deg,#92713a,#d9bd76);color:#17150f}
+.section-title{font-size:16px;font-weight:800;margin-bottom:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #302934}.item:first-of-type{border-top:0}.item small{display:block;color:#aab5aa;margin-top:4px}.price{color:var(--gold);font-size:12px;white-space:nowrap}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#101812ee;backdrop-filter:blur(12px);border-top:1px solid #39483c;display:flex;justify-content:center;gap:0;padding:9px max(5px,calc((100vw - 520px)/2)) calc(9px + env(safe-area-inset-bottom))}
+.tab{flex:1;background:none;border:0;color:#aab5aa;font-size:11px;padding:6px 2px;cursor:pointer}.tab span{display:block;font-size:20px;margin-bottom:3px}.tab.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}.gift{font-size:25px}.notice{font-size:11px;color:#8f8995;text-align:center;margin:15px 5px}
+
+.store-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.store-title{font-size:25px;font-weight:800;color:#e8c77a}
+.store-sub{font-size:12px;color:#aab5aa;margin-top:4px}
+.store-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.store-tab{background:#121a14;border:1px solid #3b4b3d;color:#c5c8bd;border-radius:12px;padding:12px 4px;font-size:12px}
+.store-tab.active{border-color:#d6b66e;color:#f0d48b;box-shadow:0 0 12px #d6b66e22}
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store-card{background:linear-gradient(150deg,#1b241d,#101611);border:1px solid #39483c;border-radius:15px;padding:12px;text-align:center;min-width:0}
+.store-art{height:92px;display:grid;place-items:center;font-size:49px;background:radial-gradient(circle,#35433255,transparent 70%);margin-bottom:5px}
+.store-name{font-weight:700;font-size:13px}
+.store-rarity{font-size:10px;color:#e8c77a;margin:5px 0 9px}
+.store-price{font-size:11px;color:#d9c58f;margin-bottom:8px}
+.store-action{width:100%;border:1px solid #8e7748;background:#25251b;color:#f0d48b;border-radius:10px;padding:9px 5px;font-size:11px;font-weight:700}
+.store-action:disabled{opacity:.55}
+.collection-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #303c32}
+.collection-row:first-of-type{border-top:0}
+.collection-icon{width:52px;height:52px;border-radius:12px;background:#202b21;display:grid;place-items:center;font-size:27px}
+.collection-row small{display:block;color:#9da99e;margin-top:4px;font-size:11px}
+.pill{font-size:10px;color:#d9c58f;border:1px solid #75633e;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.store-note{font-size:11px;line-height:1.45;color:#9da99e;margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="garland"><div class="bulbs" id="bulbs"></div></div><div class="snow" id="snow"></div>
+<div class="wrap">
+ <div class="top"><div class="brand">🩸 BLL0D KOIN</div><div class="tag">❄ WINTER EDITION</div></div>
+ <div class="hero"><div class="tree">🎄</div><h1>ЗИМНИЙ НОВОГОДНИЙ ФАРМ</h1><div class="subtitle">Тихая зимняя магия и праздничные награды ✨</div></div>
+ <div class="page active" id="home">
+  <div class="panel"><div class="balance-label">ТВОЙ БАЛАНС</div><div class="balance"><span id="balance">0</span> <span class="coin">🪙</span></div><div class="energy-head"><span>⚡ Энергия</span><span id="energyText">1000 / 1000</span></div><div class="bar"><div class="fill" id="energyBar"></div></div></div>
+  <div class="taparea"><button class="tapcoin" id="tap">BLL0D<br>+<span id="powerLabel">1</span></button><div class="hint">Нажимай на монету и собирай коины!</div></div>
+  <div class="actions"><button class="btn gold" onclick="showPage('gifts')">🎁 Подарки</button><button class="btn alt" onclick="showPage('upgrades')">⚡ Улучшения</button></div>
+ </div>
+ <div class="page" id="gifts">
+  <div class="panel"><div class="section-title">🎁 Новогодние подарки</div><div class="item"><div><b>Подарок дня</b><small>Забирай праздничный бонус раз в сутки</small></div><button class="btn gold" id="dailyBtn" onclick="claimDaily()">Забрать</button></div><div class="item"><div><b>Серия подарков</b><small>Твой текущий праздничный стрик: <span id="streak">0</span> дн.</small></div><span class="gift">🎄</span></div></div>
+  <div class="panel"><div class="section-title">🌟 Зимние задания</div><div class="item"><div><b>Разогрей монету</b><small>Сделай 50 нажатий · Награда 100</small></div><button class="btn" onclick="claimTask('taps')">Забрать</button></div><div class="item"><div><b>Собери запас</b><small>Накопи 500 коинов · Награда 150</small></div><button class="btn" onclick="claimTask('save')">Забрать</button></div></div>
+ </div>
+ <div class="page" id="upgrades">
+  <div class="panel"><div class="section-title">🛠️ Мастерская Санты</div><div class="item"><div><b>Сила нажатия</b><small>Сейчас: <span id="power">1</span> за тап</small></div><div><div class="price" id="powerCost">Цена: 100</div><button class="btn" onclick="buyUpgrade('power')">Улучшить</button></div></div><div class="item"><div><b>Запас энергии</b><small>Максимум: <span id="maxEnergy">1000</span></small></div><div><div class="price" id="energyCost">Цена: 200</div><button class="btn" onclick="buyUpgrade('energy')">Улучшить</button></div></div></div>
+ </div>
+
+ <div class="page" id="store">
+  <div class="panel">
+   <div class="store-head"><div><div class="store-title">Магазин</div><div class="store-sub">Укрась свою игру к зиме</div></div><div style="font-size:28px">❄️</div></div>
+   <div class="store-tabs">
+    <button class="store-tab active" onclick="showStoreCategory('effects',this)">✨ Эффекты</button>
+    <button class="store-tab" onclick="showStoreCategory('coins',this)">🪙 Монеты</button>
+    <button class="store-tab" onclick="showStoreCategory('frames',this)">❄️ Рамки</button>
+   </div>
+   <div class="store-grid" id="storeGrid"></div>
+   <div class="store-note">Пока это витрина-предпросмотр. Оплата Telegram Stars будет подключена позже, после настройки сервера и проверки платежей. Никакие реальные списания сейчас не выполняются.</div>
+  </div>
+ </div>
+ <div class="page" id="collection">
+  <div class="panel">
+   <div class="store-head"><div><div class="store-title">Моя коллекция</div><div class="store-sub">Твои открытые украшения</div></div><div style="font-size:28px">🎁</div></div>
+   <div id="collectionList"></div>
+  </div>
+ </div>
+
+ <div class="page" id="profile">
+  <div class="panel"><div class="section-title">⛄ Твой зимний профиль</div><div class="item"><b>Баланс</b><span id="profileBalance">0</span></div><div class="item"><b>Всего нажатий</b><span id="totalTaps">0</span></div><div class="item"><b>Праздничных подарков</b><span id="giftCount">0</span></div></div>
+  <div class="notice">Демо-версия: прогресс хранится только в этом браузере/устройстве. Общий баланс между игроками, серверные награды и вывод средств пока не подключены.</div>
+ </div>
+</div>
+<nav class="tabs"><button class="tab active" onclick="showPage('home',this)"><span>🪙</span>Фарм</button><button class="tab" onclick="showPage('store',this)"><span>🛍️</span>Магазин</button><button class="tab" onclick="showPage('collection',this)"><span>🎒</span>Коллекция</button><button class="tab" onclick="showPage('gifts',this)"><span>🎁</span>Подарки</button><button class="tab" onclick="showPage('profile',this)"><span>⛄</span>Профиль</button></nav>
+<script>
+const defaults={balance:0,energy:1000,maxEnergy:1000,power:1,taps:0,lastEnergy:Date.now(),lastDaily:0,streak:0,gifts:0,claimed:{},owned:['effect_snow','coin_classic','frame_spruce'],equipped:{effect:'effect_snow',coin:'coin_classic',frame:'frame_spruce'}};
+let s={...defaults};try{const old=JSON.parse(localStorage.getItem('bllodWinterSave')||'{}');s={...s,...old}}catch(e){}
+function save(){localStorage.setItem('bllodWinterSave',JSON.stringify(s));render()}
+function render(){document.getElementById('balance').textContent=Math.floor(s.balance).toLocaleString('ru-RU');document.getElementById('energyText').textContent=Math.floor(s.energy)+' / '+s.maxEnergy;document.getElementById('energyBar').style.width=(s.energy/s.maxEnergy*100)+'%';document.getElementById('powerLabel').textContent=s.power;document.getElementById('power').textContent=s.power;document.getElementById('maxEnergy').textContent=s.maxEnergy;document.getElementById('powerCost').textContent='Цена: '+(100*s.power);document.getElementById('energyCost').textContent='Цена: '+(200*Math.floor(s.maxEnergy/1000));document.getElementById('streak').textContent=s.streak;document.getElementById('profileBalance').textContent=Math.floor(s.balance);document.getElementById('totalTaps').textContent=s.taps;document.getElementById('giftCount').textContent=s.gifts;if(document.getElementById('storeGrid'))renderStore();if(document.getElementById('collectionList'))renderCollection();document.getElementById('dailyBtn').disabled=Date.now()-s.lastDaily<86400000;document.getElementById('dailyBtn').textContent=document.getElementById('dailyBtn').disabled?'Уже получено':'Забрать'}
+function recover(){let n=Math.min(s.maxEnergy,s.energy+Math.floor((Date.now()-s.lastEnergy)/30000));s.energy=n;s.lastEnergy=Date.now();save()}
+document.getElementById('tap').addEventListener('click',()=>{recover();if(s.energy<1)return;s.balance+=s.power;s.energy=Math.max(0,s.energy-1);s.taps++;s.lastEnergy=Date.now();save()});
+function buyUpgrade(type){let cost=type==='power'?100*s.power:200*Math.floor(s.maxEnergy/1000);if(s.balance<cost){alert('Пока не хватает коинов!');return}s.balance-=cost;if(type==='power')s.power++;else{s.maxEnergy+=500;s.energy+=500}save()}
+function claimDaily(){if(Date.now()-s.lastDaily<86400000)return;s.balance+=250+s.streak*50;s.lastDaily=Date.now();s.streak++;s.gifts++;save();alert('🎁 С Новым годом! Подарок получен!')}
+function claimTask(id){if(s.claimed[id]){alert('Это задание уже выполнено.');return}let ok=id==='taps'?s.taps>=50:s.balance>=500;if(!ok){alert('Задание пока не выполнено.');return}s.claimed[id]=true;s.balance+=id==='taps'?100:150;save();alert('✨ Награда получена!')}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');else{let idx={home:0,store:1,collection:2,gifts:3,profile:4}[id];document.querySelectorAll('.tab')[idx].classList.add('active')}if(id==='store')renderStore();if(id==='collection')renderCollection();}
+
+const shopItems=[
+{id:'effect_snow',cat:'effects',name:'Тихий снег',icon:'❄️',rarity:'Обычный',price:50},
+{id:'effect_gold',cat:'effects',name:'Золотые искры',icon:'✨',rarity:'Редкий',price:100},
+{id:'effect_halo',cat:'effects',name:'Северное сияние',icon:'🌌',rarity:'Эпический',price:200},
+{id:'effect_tree',cat:'effects',name:'Новогодний свет',icon:'🎄',rarity:'Легендарный',price:300},
+{id:'coin_classic',cat:'coins',name:'Лесная монета',icon:'🪙',rarity:'Обычный',price:50},
+{id:'coin_ice',cat:'coins',name:'Ледяная монета',icon:'🔹',rarity:'Редкий',price:100},
+{id:'coin_gold',cat:'coins',name:'Золотая монета',icon:'🌟',rarity:'Эпический',price:200},
+{id:'coin_evergreen',cat:'coins',name:'Изумрудная монета',icon:'💚',rarity:'Легендарный',price:300},
+{id:'frame_spruce',cat:'frames',name:'Хвойная рамка',icon:'🌲',rarity:'Обычный',price:50},
+{id:'frame_snow',cat:'frames',name:'Снежная рамка',icon:'❄️',rarity:'Редкий',price:100},
+{id:'frame_gold',cat:'frames',name:'Золотая рамка',icon:'🏅',rarity:'Эпический',price:200},
+{id:'frame_crown',cat:'frames',name:'Королевская рамка',icon:'👑',rarity:'Легендарный',price:300}
+];
+let storeCategory='effects';
+function showStoreCategory(cat,btn){storeCategory=cat;document.querySelectorAll('.store-tab').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderStore()}
+function renderStore(){
+ const grid=document.getElementById('storeGrid');if(!grid)return;
+ grid.innerHTML=shopItems.filter(x=>x.cat===storeCategory).map(x=>{
+  const owned=s.owned.includes(x.id),equipped=s.equipped[storeCategory.slice(0,-1)]===x.id;
+  return `<div class="store-card"><div class="store-art">${x.icon}</div><div class="store-name">${x.name}</div><div class="store-rarity">${x.rarity}</div><div class="store-price">⭐ ${x.price} · демо-цена</div><button class="store-action" ${!owned?'disabled':''}>${equipped?'Надето':owned?'В коллекции':'Скоро за Stars'}</button></div>`;
+ }).join('');
+}
+function renderCollection(){
+ const el=document.getElementById('collectionList');if(!el)return;
+ const owned=shopItems.filter(x=>s.owned.includes(x.id));
+ el.innerHTML=owned.map(x=>{
+  const key=x.cat==='effects'?'effect':x.cat==='coins'?'coin':'frame';
+  const equipped=s.equipped[key]===x.id;
+  return `<div class="collection-row"><div class="collection-icon">${x.icon}</div><div style="flex:1"><b>${x.name}</b><small>${x.rarity} · ${x.cat==='effects'?'Эффект':x.cat==='coins'?'Монета':'Рамка'}</small></div><button class="store-action" style="width:auto;min-width:88px" onclick="equipItem('${x.id}')">${equipped?'Надето':'Надеть'}</button></div>`;
+ }).join('') || '<div class="store-note">Коллекция пока пуста.</div>';
+}
+function equipItem(id){
+ const x=shopItems.find(a=>a.id===id);if(!x||!s.owned.includes(id))return;
+ const key=x.cat==='effects'?'effect':x.cat==='coins'?'coin':'frame';s.equipped[key]=id;save();renderCollection();renderStore();
+}
+
+const bulbBox=document.getElementById('bulbs');for(let i=0;i<24;i++){let b=document.createElement('i');b.className='bulb';bulbBox.appendChild(b)}
+const snow=document.getElementById('snow');for(let i=0;i<35;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+setInterval(recover,30000);render();
+</script>
+</body></html>
